@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)http://127.0.0.1:5500/index.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My iPortfolio</title>
+
+    <!-- Google Font -->
+    <link href="./My iPortfolio_files/css2" rel="stylesheet">
+
+    <!-- Font Awesome (Icons) -->
+    <link href="./My iPortfolio_files/all.min.css" rel="stylesheet">
+
+    <!-- Your CSS File -->
+    <link rel="stylesheet" href="./My iPortfolio_files/style.css">
+  </head>
+
+  <body>
+    <!-- Mobile Toggle Button -->
+    <button class="mobile-toggle" id="menuToggle">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="profile-img">
+        <img src="https://via.placeholder.com/300x300.png?text=Profile" alt="Profile picture">
+      </div>
+      <h2>Your Name</h2>
+      <p>Web Developer &amp; Designer</p>
+
+      <nav class="nav-links">
+        <a href="http://127.0.0.1:5500/index.html#about" data-target="about" class="active"><i class="fa fa-user"></i> About</a>
+        <a href="http://127.0.0.1:5500/index.html#projects" data-target="projects" class=""><i class="fa fa-code"></i> Projects</a>
+        <a href="http://127.0.0.1:5500/index.html#contact" data-target="contact" class=""><i class="fa fa-envelope"></i> Contact</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <section id="about">
+        <h1 class="section-title">About Me</h1>
+        <p class="section-desc">
+          I am passionate about creating beautiful, functional websites. I enjoy
+          working with modern technologies and constantly learning new skills.
+        </p>
+        <ul>
+          <li><span>Skill 1:</span> HTML &amp; CSS</li>
+          <li><span>Skill 2:</span> JavaScript</li>
+          <li><span>Skill 3:</span> Web Design</li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h1 class="section-title">My Projects</h1>
+        <p class="section-desc">Here are some of my favorite projects:</p>
+        <ol>
+          <li><span>Portfolio Website:</span> <a class="btn-inline" href="http://127.0.0.1:5500/index.html#">View Project</a></li>
+          <li><span>To-Do App:</span> <a class="btn-inline" href="http://127.0.0.1:5500/index.html#">View Project</a></li>
+          <li><span>Blog Page:</span> <a class="btn-inline" href="http://127.0.0.1:5500/index.html#">View Project</a></li>
+        </ol>
+      </section>
+
+      <section id="contact">
+        <h1 class="section-title">Contact Me</h1>
+        <p class="section-desc">Feel free to reach out if you’d like to collaborate or have any questions.</p>
+        <ul>
+          <li><a href="mailto:youremail@example.com">📧 Email Me</a></li>
+          <li><a href="https://www.linkedin.com/">💼 LinkedIn</a></li>
+          <li><a href="https://github.com/">💻 GitHub</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        © 2025 <strong>Your Name</strong> | All Rights Reserved
+      </footer>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const sections = document.querySelectorAll('main section[id]');
+
+      menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+      // Close sidebar on link click (mobile)
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 900) sidebar.classList.remove('open');
+        });
+      });
+
+      // Highlight active section while scrolling
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            document
+              .querySelector(`.nav-links a[data-target="${entry.target.id}"]`)
+              ?.classList.add('active');
+          }
+        });
+      }, { rootMargin: '0px 0px -40% 0px' });
+
+      sections.forEach(section => observer.observe(section));
+    </script>
+  <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
